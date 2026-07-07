@@ -1,0 +1,13 @@
+services:
+  simulator:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      - MISSING_VALUE_STRATEGY=ffill
+      - CORS_ORIGINS=*
+    volumes:
+      - ./uploads:/app/uploads
+      - ./datasets:/app/datasets
+    restart: unless-stopped
